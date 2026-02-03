@@ -1,13 +1,13 @@
 package com.ulricksakai.helpdesk.model;
 
-import com.ulricksakai.helpdesk.model.enums.ticketStatus;
+import com.ulricksakai.helpdesk.model.enums.TicketStatus;
 import jakarta.persistence.*;
 
 import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "tickets")
-public class ticket {
+public class Ticket {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -21,26 +21,26 @@ public class ticket {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private ticketStatus status;
+    private TicketStatus status;
 
     @ManyToOne
     @JoinColumn(name = "created_by", nullable = false)
-    private user createdBy;
+    private User createdBy;
 
     @ManyToOne
     @JoinColumn(name = "assigned_to")
-    private user assignedTo;
+    private User assignedTo;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    protected ticket() {}
+    protected Ticket() {}
 
-    public ticket(String title, String description, user createdBy) {
+    public Ticket(String title, String description, User createdBy) {
         this.title = title;
         this.description = description;
         this.createdBy = createdBy;
-        this.status = ticketStatus.OPEN;
+        this.status = TicketStatus.OPEN;
         this.createdAt = LocalDateTime.now();
     }
 
@@ -55,24 +55,24 @@ public class ticket {
     public String getDescription() {
     	return description; 
     }
-    public ticketStatus getStatus() { 
+    public TicketStatus getStatus() { 
     	return status; 
     }
-    public user getCreatedBy() { 
+    public User getCreatedBy() { 
     	return createdBy; 
     }
-    public user getAssignedTo() { 
+    public User getAssignedTo() { 
     	return assignedTo; 
     }
     public LocalDateTime getCreatedAt() {
     	return createdAt; 
     }
 
-    public void assignTo(user user) {
+    public void assignTo(User user) {
         this.assignedTo = user;
     }
 
-    public void updateStatus(ticketStatus status) {
+    public void updateStatus(TicketStatus status) {
         this.status = status;
     }
 }

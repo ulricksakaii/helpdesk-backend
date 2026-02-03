@@ -1,11 +1,11 @@
 package com.ulricksakai.helpdesk.model;
 
-import com.ulricksakai.helpdesk.model.enums.userProfile;
+import com.ulricksakai.helpdesk.model.enums.UserProfile;
 import jakarta.persistence.*;
 
 @Entity
 @Table(name = "users")
-public class user {
+public class User {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -19,11 +19,11 @@ public class user {
 
     @Enumerated(EnumType.STRING)
     @Column(nullable = false)
-    private userProfile profile;
+    private UserProfile profile;
 
-    protected user() {}
+    protected User() {}
 
-    public user(String name, String email, userProfile profile) {
+    public User(String name, String email, UserProfile profile) {
         this.name = name;
         this.email = email;
         this.profile = profile;
@@ -41,7 +41,7 @@ public class user {
         return email;
     }
 
-    public userProfile getProfile() {
+    public UserProfile getProfile() {
         return profile;
     }
 }

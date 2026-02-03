@@ -6,7 +6,7 @@ import java.time.LocalDateTime;
 
 @Entity
 @Table(name = "comments")
-public class comment {
+public class Comment {
 
     @Id
     @GeneratedValue(strategy = GenerationType.IDENTITY)
@@ -17,18 +17,18 @@ public class comment {
 
     @ManyToOne
     @JoinColumn(name = "ticket_id", nullable = false)
-    private ticket ticket;
+    private Ticket ticket;
 
     @ManyToOne
     @JoinColumn(name = "author_id", nullable = false)
-    private user author;
+    private User author;
 
     @Column(nullable = false)
     private LocalDateTime createdAt;
 
-    protected comment() {}
+    protected Comment() {}
 
-    public comment(String text, ticket ticket, user author) {
+    public Comment(String text, Ticket ticket, User author) {
         this.text = text;
         this.ticket = ticket;
         this.author = author;
@@ -42,10 +42,10 @@ public class comment {
     public String getText() {
     	return text; 
     }
-    public ticket getTicket() {
+    public Ticket getTicket() {
     	return ticket; 
     }
-    public user getAuthor() {
+    public User getAuthor() {
     	return author; 
     }
     public LocalDateTime getCreatedAt() {

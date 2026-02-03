@@ -1,6 +1,6 @@
 package com.ulricksakai.helpdesk.model.enums;
 
-public enum userProfile {
+public enum UserProfile {
 	ADMIN,
 	USER
 }
